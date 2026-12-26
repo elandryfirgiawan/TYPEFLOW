@@ -1,0 +1,8 @@
+{
+  "name": "typeflow",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Latihan mengetik dengan lirik lagu atau teks apa pun yang kamu masukkan sendiri",
+  "license": "MIT",
+  "scripts": { "test": "node --test" }
+}

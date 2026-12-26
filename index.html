@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>TypeFlow</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Latihan mengetik dengan lirik lagu, artikel, atau teks apa pun yang kamu tempel sendiri. Tanpa akun.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="aset/favicon.png">
+<meta name="theme-color" content="#0f1621">
+</head>
+<body>
+<header class="pita">
+  <h1><img src="aset/logo.png" alt="" width="456" height="295">TypeFlow</h1>
+  <button id="tambah" class="utama" type="button">Tambah teks</button>
+</header>
+
+<main>
+<section class="pita panggung" aria-label="Latihan">
+  <div class="atas">
+    <h2 id="judul"></h2>
+    <dl>
+      <div><dt>Kata/menit</dt><dd id="wpm">0</dd></div>
+      <div><dt>Akurasi</dt><dd id="akurasi">100%</dd></div>
+      <div><dt>Waktu</dt><dd id="waktu">0:00</dd></div>
+    </dl>
+  </div>
+
+  <div id="latihan">
+    <div id="layar">
+      <p id="lewat" class="redup" aria-hidden="true"></p>
+      <p id="kini"></p>
+      <p id="nanti1" aria-hidden="true"></p>
+      <p id="nanti2" class="redup" aria-hidden="true"></p>
+      <textarea id="ketik" aria-label="Ketik baris yang ditampilkan" aria-describedby="kini" rows="1" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="next"></textarea>
+    </div>
+    <div class="jalur"><div id="maju"></div></div>
+    <p id="petunjuk" role="status"></p>
+    <div id="papan" aria-hidden="true"></div>
+  </div>
+
+  <div id="hasil" hidden>
+    <h3 id="ringkas" tabindex="-1"></h3>
+    <p id="banding"></p>
+    <div class="dua">
+      <div><h4>Tombol yang paling sering meleset</h4><ul id="tombol" class="keping"></ul></div>
+      <div><h4>Kata yang perlu diulang</h4><ul id="kata" class="keping"></ul></div>
+    </div>
+    <div class="baris">
+      <button id="lagi" class="utama" type="button">Ulangi teks ini</button>
+      <button id="latihKata" type="button">Latih kata yang meleset</button>
+    </div>
+  </div>
+
+  <form id="atur" class="baris">
+    <label>Durasi
+      <select id="mode"><option value="0">Sampai teks habis</option><option value="30">30 detik</option><option value="60">1 menit</option><option value="120">2 menit</option><option value="300">5 menit</option></select>
+    </label>
+    <label>Mulai dari baris <input id="mulai" type="number" inputmode="numeric" min="1" value="1"></label>
+    <label class="cek"><input id="sederhana" type="checkbox"> Tanpa huruf besar dan tanda baca</label>
+    <label class="cek"><input id="ketat" type="checkbox"> Harus benar baru lanjut</label>
+    <label class="cek bukanPonsel"><input id="tampilPapan" type="checkbox"> Tampilkan keyboard</label>
+    <button id="ulang" type="button">Mulai ulang (Esc)</button>
+  </form>
+</section>
+
+<section class="pita rak">
+  <div class="kolom">
+    <div>
+      <div class="atas"><h2>Teks kamu</h2><input id="cari" type="search" placeholder="Cari teks" aria-label="Cari teks"></div>
+      <ul id="daftar"></ul>
+      <p id="kosong" hidden>Tidak ada teks yang cocok.</p>
+    </div>
+    <div>
+      <div class="atas"><h2>Riwayat</h2><button id="hapusRiwayat" type="button">Hapus riwayat</button></div>
+      <ol id="riwayat"></ol>
+      <p id="belum">Selesaikan satu latihan, lalu kecepatanmu tercatat di sini.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="pita">
+  <p>Kode terbuka dengan lisensi MIT. Teks dan riwayatmu hanya tersimpan di browser ini, tidak dikirim ke server mana pun.</p>
+</footer>
+
+<dialog id="dialog" aria-labelledby="dJudul">
+  <form id="formTeks">
+    <h2 id="dJudul">Tambah teks</h2>
+    <label for="nama">Judul</label>
+    <input id="nama" maxlength="80" placeholder="Boleh dikosongkan" autocomplete="off">
+    <label for="isi">Teks</label>
+    <textarea id="isi" rows="10" placeholder="Tempel lirik lagu, artikel, catatan, atau apa saja di sini."></textarea>
+    <label for="berkas">Atau ambil dari berkas (.txt, .md, .lrc, .srt, .vtt)</label>
+    <input id="berkas" type="file" accept=".txt,.md,.lrc,.srt,.vtt,text/plain">
+    <p id="info" role="status"></p>
+    <div class="baris"><button class="utama" type="submit">Simpan dan latih</button><button id="batal" type="button">Batal</button></div>
+  </form>
+</dialog>
+
+<div id="kabar" role="status" hidden><span></span><button type="button">Urungkan</button></div>
+
+<script src="engine.js"></script>
+<script src="contoh.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
