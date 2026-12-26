@@ -1,5 +1,11 @@
 /* Teks contoh. Semuanya ditulis khusus untuk proyek ini, jadi bebas dipakai ulang. */
-const CONTOH = [
+export interface Teks {
+  id: string;
+  judul: string;
+  teks: string;
+}
+
+export const CONTOH: Teks[] = [
   { id: "c-lampu", judul: "Lampu Kota (lirik)", teks: `Lampu kota menyala satu per satu
 Hujan tipis turun di ujung sepatu
 Aku simpan namamu di saku kiri

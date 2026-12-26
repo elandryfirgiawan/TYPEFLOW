@@ -3,7 +3,7 @@
   --salah:#f2643d;--garis:#ffffff30;--tuts:#263449}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;background:var(--latar);color:var(--tinta);font:500 16px/1.5 Montserrat,"Avenir Next","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--latar);color:var(--tinta);font:500 16px/1.5 var(--font-montserrat),"Avenir Next","Segoe UI",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,h4,p,ul,ol,dl,dd{margin:0;padding:0}
 ul,ol{list-style:none}
 h1{display:flex;align-items:center;gap:12px;font-size:24px;font-weight:800;text-transform:uppercase}

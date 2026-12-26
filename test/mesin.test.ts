@@ -1,7 +1,8 @@
-const test = require("node:test"), assert = require("node:assert/strict");
-const { siapkan, Sesi } = require("../engine.js");
+import test from "node:test";
+import assert from "node:assert/strict";
+import { siapkan, Sesi } from "../lib/mesin.ts";
 
-const ketik = (s, teks, t = 0, jarak = 100) => {
+const ketik = (s: Sesi, teks: string, t = 0, jarak = 100) => {
   let v = s.isi;
   for (const c of teks) { v = s.masuk(v + c, t); t += jarak; }
   return t;

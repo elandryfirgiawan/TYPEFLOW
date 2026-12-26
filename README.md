@@ -4,7 +4,7 @@
 
 Latihan mengetik dengan bahan pilihanmu sendiri: lirik lagu, artikel, catatan, atau teks apa pun. Tanpa akun dan tanpa server.
 
-*A typing trainer that uses your own text, such as song lyrics or articles. The interface is in Indonesian. No account, no server, no build step.*
+*A typing trainer that uses your own text, such as song lyrics or articles. The interface is in Indonesian. Built with Next.js. No account, no server.*
 
 ## Fitur
 
@@ -18,26 +18,42 @@ Latihan mengetik dengan bahan pilihanmu sendiri: lirik lagu, artikel, catatan, a
 
 ## Menjalankan
 
-Buka `index.html` di browser. Tidak ada yang perlu dipasang.
+Perlu [Node.js](https://nodejs.org) 22.18 atau lebih baru.
 
-Untuk menaruhnya di internet, unggah semua berkas ke hosting statis mana pun, misalnya GitHub Pages.
+```bash
+npm install
+npm run dev
+```
+
+Lalu buka http://localhost:3000.
+
+## Menaruh di internet
+
+`npm run build` menghasilkan situs statis di folder `out/`. Unggah isinya ke hosting statis mana pun, atau hubungkan repositori ini ke Vercel.
+
+Jika alamat situsnya berada di subfolder, seperti di GitHub Pages, isi `BASE_PATH` saat build:
+
+```bash
+BASE_PATH=/TYPEFLOW npm run build
+```
 
 ## Privasi
 
-Teks dan riwayat disimpan di `localStorage` browser, jadi tidak berpindah antarperangkat dan hilang jika data browser dihapus. Satu-satunya permintaan ke luar adalah huruf Montserrat dari Google Fonts. Tanpa internet, halaman memakai huruf bawaan perangkat.
+Teks dan riwayat disimpan di `localStorage` browser, jadi tidak berpindah antarperangkat dan hilang jika data browser dihapus. Halaman tidak meminta apa pun ke situs lain. Hurufnya, Montserrat, ikut disimpan bersama situs saat build.
 
 ## Susunan kode
 
-| Berkas | Isi |
+| Folder | Isi |
 | --- | --- |
-| `index.html`, `style.css` | Halaman dan tampilan |
-| `engine.js` | Merapikan teks, menilai ketikan, menghitung kecepatan |
-| `app.js` | Antarmuka dan penyimpanan |
-| `contoh.js` | Teks contoh |
-| `aset/` | Logo dan ikon |
-| `test/` | Tes untuk `engine.js` |
+| `app/` | Halaman, gaya, dan ikon (Next.js App Router) |
+| `components/` | Komponen antarmuka |
+| `lib/mesin.ts` | Merapikan teks, menilai ketikan, menghitung kecepatan |
+| `lib/simpanan.ts` | Penyimpanan di browser |
+| `lib/contoh.ts` | Teks contoh |
+| `aset/` | Logo |
+| `test/` | Tes untuk `lib/mesin.ts` |
 
-Jalankan tes dengan `npm test` (Node.js 20 atau lebih baru).
+Jalankan `npm test` untuk tes dan `npm run typecheck` untuk memeriksa tipe.
 
 ## Ikut menyumbang
 
